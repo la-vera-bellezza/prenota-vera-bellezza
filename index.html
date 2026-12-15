@@ -3,397 +3,436 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pizzeria La Vera Bellezza — Caserta | Prenota un Tavolo</title>
+  <title>Prenota un Tavolo — La Vera Bellezza | Caserta</title>
   <style>
     :root {
-      --bg: #f6f0e6;
-      --surface: #fffdf9;
-      --ink: #241b17;
-      --muted: #6b5b52;
-      --accent: #8c231c;
-      --accent-dark: #5e1510;
-      --gold: #c29248;
-      --border: #e4d8c8;
-      --whatsapp: #1f5a3a;
-      --call: #9e2a2b;
+      --azzurro: #0088d1;
+      --azzurro-chiaro: #29a8eb;
+      --blu-scuro: #005587;
+      --blu-notte: #00395c;
+      --ghiaccio: #eff8fe;
+      --giallo: #ffd400;
+      --bianco: #ffffff;
+      --testo: #13222e;
+      --muto: #4e6476;
+      --bordo: #cde6f7;
+      --verde: #1b6e3b;
+      --rosso: #b8292f;
     }
 
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
 
     body {
       margin: 0;
-      padding: 20px 14px 48px;
-      font-family: Georgia, "Times New Roman", serif;
-      background:
-        radial-gradient(circle at top center, rgba(194, 146, 72, 0.16), transparent 50%),
-        var(--bg);
-      color: var(--ink);
+      padding: 0 0 40px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(180deg, var(--azzurro-chiaro) 0%, var(--azzurro) 38%, var(--blu-scuro) 100%);
+      color: var(--testo);
       min-height: 100vh;
+      font-size: 15px;
     }
 
-    .wrap {
-      max-width: 500px;
-      margin: 0 auto;
+    .scacchiera {
+      height: 18px;
+      width: 100%;
+      background-color: var(--bianco);
+      background-image:
+        linear-gradient(45deg, var(--azzurro) 25%, transparent 25%),
+        linear-gradient(-45deg, var(--azzurro) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, var(--azzurro) 75%),
+        linear-gradient(-45deg, transparent 75%, var(--azzurro) 75%);
+      background-size: 18px 18px;
+      background-position: 0 0, 0 9px, 9px -9px, -9px 0;
     }
 
-    .card {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: 26px;
-      box-shadow: 0 18px 40px rgba(36, 27, 23, 0.1);
-      overflow: hidden;
-    }
+    .container { max-width: 760px; margin: 0 auto; padding: 18px 14px 20px; }
 
-    .top-bar {
-      background: #2b1a16;
-      color: #f6ead6;
-      text-align: center;
-      padding: 10px 16px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-    }
+    .top-header { text-align: center; color: var(--bianco); padding: 8px 10px 18px; }
 
-    .header {
-      text-align: center;
-      padding: 18px 20px 16px;
-      background: #fffdf9;
-      border-bottom: 2px solid var(--border);
-    }
+    .logo-box { max-width: 220px; margin: 0 auto 10px; background: transparent; }
 
-    .logo-container {
-      max-width: 230px;
-      margin: 0 auto 6px;
-      overflow: hidden;
-    }
-
-    .logo-img {
+    .logo-box img {
       width: 100%;
       height: auto;
       display: block;
-      mix-blend-mode: multiply;
-      filter: contrast(1.22) brightness(1.03);
-      -webkit-mask-image: radial-gradient(ellipse at center, #000 62%, rgba(0, 0, 0, 0) 98%);
-      mask-image: radial-gradient(ellipse at center, #000 62%, rgba(0, 0, 0, 0) 98%);
+      filter: grayscale(1) contrast(1.8) brightness(1.15) invert(1);
+      mix-blend-mode: screen;
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 58%, rgba(0, 0, 0, 0) 95%);
+      mask-image: radial-gradient(ellipse at center, #000 58%, rgba(0, 0, 0, 0) 95%);
     }
 
-    .header-sub {
-      margin: 4px 0 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--accent-dark);
-      letter-spacing: 0.6px;
-    }
-
-    .body {
-      padding: 20px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    .intro {
-      margin: 0 0 16px;
-      font-size: 13.5px;
-      line-height: 1.48;
-      color: var(--muted);
-      text-align: center;
-    }
-
-    .field {
-      margin-bottom: 13px;
-    }
-
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 11px;
-    }
-
-    label {
-      display: block;
+    .badge-citta {
+      display: inline-block;
+      background: var(--giallo);
+      color: var(--blu-notte);
       font-size: 12px;
-      font-weight: 700;
-      color: var(--accent-dark);
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+      text-shadow: 0 2px 8px rgba(0, 35, 65, 0.25);
+    }
+
+    .subtitle { margin: 6px 0 0; font-size: 14px; font-weight: 600; opacity: 0.96; }
+
+    .card {
+      background: var(--bianco);
+      border-radius: 22px;
+      padding: 20px 18px 24px;
+      box-shadow: 0 14px 32px rgba(0, 35, 65, 0.24);
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      margin: 0 0 14px;
+      font-size: 14px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--blu-scuro);
+    }
+
+    .notice {
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: #fff9db;
+      border: 2px solid var(--blu-notte);
+      color: var(--blu-notte);
+      font-size: 13.5px;
+      font-weight: 800;
+      line-height: 1.45;
+      margin-bottom: 16px;
+    }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    @media (max-width: 540px) { .two-col { grid-template-columns: 1fr; } }
+
+    .field { margin-bottom: 12px; }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--blu-notte);
       margin-bottom: 5px;
     }
 
-    input, select, textarea {
+    .field input, .field select, .field textarea {
       width: 100%;
-      padding: 11px 12px;
+      padding: 12px 14px;
       border-radius: 12px;
-      border: 1.5px solid var(--border);
-      background: #ffffff;
-      color: var(--ink);
-      font-size: 14.5px;
+      border: 2px solid var(--bordo);
+      background: var(--bianco);
+      font-size: 15px;
       font-family: inherit;
+      color: var(--testo);
       outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(194, 146, 72, 0.18);
-    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--azzurro); }
 
-    textarea {
-      resize: vertical;
-      min-height: 72px;
-    }
-
-    .experience-chips {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .chip-btn {
-      padding: 11px 10px;
-      border-radius: 999px;
-      border: 1.5px solid var(--accent);
-      background: #fffdf9;
-      color: var(--accent-dark);
+    .slot-title {
+      margin: 14px 0 8px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--ghiaccio);
+      border-left: 4px solid var(--azzurro);
       font-size: 13px;
-      font-weight: 800;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--blu-notte);
+    }
+
+    .slot-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+
+    @media (max-width: 540px) { .slot-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .slot-btn {
+      border: 2px solid var(--bordo);
+      background: var(--ghiaccio);
+      color: var(--blu-notte);
+      border-radius: 12px;
+      padding: 10px 6px;
+      font-size: 14px;
+      font-weight: 900;
       cursor: pointer;
       text-align: center;
-      transition: all 0.15s ease;
     }
 
-    .chip-btn.active {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
-    }
+    .slot-btn.active { background: var(--giallo); border-color: var(--blu-notte); }
 
-    .info-box {
-      background: #f5efe4;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      font-size: 12px;
-      line-height: 1.45;
-      color: var(--muted);
-      margin: 14px 0 18px;
-    }
+    .slot-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
-    .info-box strong {
-      color: var(--ink);
-    }
-
-    .btn-group {
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-    }
-
-    .action-btn {
+    .btn-primary {
       width: 100%;
       border: none;
       border-radius: 999px;
-      padding: 14px 18px;
-      color: #ffffff;
+      padding: 15px 18px;
+      margin-top: 16px;
+      background: linear-gradient(135deg, var(--azzurro-chiaro), var(--blu-scuro));
+      color: var(--bianco);
       font-size: 14.5px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
+      font-weight: 900;
       text-transform: uppercase;
+      letter-spacing: 0.5px;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
+      box-shadow: 0 8px 20px rgba(0, 57, 92, 0.25);
+    }
+
+    .feedback-msg {
+      display: none;
+      margin-top: 14px;
+      padding: 15px 16px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--blu-notte);
+    }
+
+    .feedback-msg.show { display: block; }
+    .feedback-msg.ok { background: #fff9db; border: 2px solid var(--blu-notte); }
+    .feedback-msg.err { background: #fdecec; border: 2px solid var(--rosso); }
+
+    .status-pill {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      background: var(--giallo);
+      color: var(--blu-notte);
+      margin-bottom: 6px;
+    }
+
+    .code-pill {
+      display: inline-block;
+      background: var(--blu-notte);
+      color: var(--giallo);
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 13.5px;
+    }
+
+    .btn-wa {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 2px solid var(--blu-notte);
+      background: var(--giallo);
+      color: var(--blu-notte);
+      font-size: 13px;
+      font-weight: 900;
       text-decoration: none;
-      transition: transform 0.15s ease, opacity 0.15s ease;
     }
 
-    .action-btn:hover {
-      transform: translateY(-1px);
-      opacity: 0.96;
-    }
+    .nav-links { text-align: center; margin-top: 6px; }
 
-    .btn-whatsapp {
-      background: linear-gradient(135deg, #215e3d, var(--whatsapp));
-      box-shadow: 0 8px 18px rgba(31, 90, 58, 0.25);
-    }
-
-    .btn-call {
-      background: linear-gradient(135deg, var(--call), var(--accent-dark));
-      box-shadow: 0 8px 18px rgba(158, 42, 43, 0.25);
-    }
-
-    .footer-note {
-      margin-top: 12px;
-      text-align: center;
-      font-size: 11.5px;
-      color: var(--muted);
+    .nav-pill {
+      display: inline-block;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      color: var(--bianco);
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.35);
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="card">
-      <div class="top-bar">Pizzeria La Vera Bellezza - Caserta • Prenotazioni</div>
+  <div class="scacchiera"></div>
 
-      <header class="header">
-        <div class="logo-container">
-          <img
-            src="logo-vera-bellezza.jpg"
-            alt="La Vera Bellezza — ristorante-pizzeria"
-            class="logo-img"
-          />
-        </div>
-        <p class="header-sub">Pizzeria • Caserta</p>
-      </header>
-
-      <div class="body">
-        <p class="intro">
-          Scegli l'esperienza e prenota. Puoi inviare la richiesta su WhatsApp o chiamarci direttamente per riservare il tuo tavolo.
-        </p>
-
-        <form id="bookingForm">
-          <div class="experience-chips">
-            <button type="button" class="chip-btn active" data-value="Tavolo in Pizzeria">🍕 Tavolo Pizzeria</button>
-            <button type="button" class="chip-btn" data-value="Tavolo Serata / Evento">✨ Serata / Evento</button>
-          </div>
-          <input type="hidden" id="tipoEsperienza" value="Tavolo in Pizzeria" />
-
-          <div class="field">
-            <label for="nome">Nome e Cognome *</label>
-            <input type="text" id="nome" placeholder="Nome e Cognome *" required />
-          </div>
-
-          <div class="row-2">
-            <div class="field">
-              <label for="data">Data *</label>
-              <input type="date" id="data" required />
-            </div>
-
-            <div class="field">
-              <label for="ora">Orario *</label>
-              <select id="ora" required>
-                <option value="">Scegli orario</option>
-                <optgroup label="Pranzo (12:00 – 14:30)">
-                  <option value="12:00">12:00</option>
-                  <option value="12:30">12:30</option>
-                  <option value="13:00">13:00</option>
-                  <option value="13:30">13:30</option>
-                  <option value="14:00">14:00</option>
-                  <option value="14:30">14:30</option>
-                </optgroup>
-                <optgroup label="Sera (19:00 – 22:30)">
-                  <option value="19:00">19:00</option>
-                  <option value="19:30">19:30</option>
-                  <option value="20:00">20:00</option>
-                  <option value="20:30">20:30</option>
-                  <option value="21:00">21:00</option>
-                  <option value="21:30">21:30</option>
-                  <option value="22:00">22:00</option>
-                  <option value="22:30">22:30</option>
-                </optgroup>
-              </select>
-            </div>
-          </div>
-
-          <div class="row-2">
-            <div class="field">
-              <label for="persone">Persone al Tavolo *</label>
-              <select id="persone" required>
-                <option value="2 persone" selected>2 persone</option>
-                <option value="1 persona">1 persona</option>
-                <option value="3 persone">3 persone</option>
-                <option value="4 persone">4 persone</option>
-                <option value="5 persone">5 persone</option>
-                <option value="6 persone">6 persone</option>
-                <option value="7+ persone (tavolata)">7+ persone (tavolata)</option>
-              </select>
-            </div>
-
-            <div class="field">
-              <label for="telefono">Tuo Cellulare *</label>
-              <input type="tel" id="telefono" placeholder="Tuo Cellulare *" required />
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="note">Note, intolleranze o richieste (facoltativo)</label>
-            <textarea id="note" placeholder="Note, intolleranze o richieste (facoltativo)"></textarea>
-          </div>
-
-          <div class="info-box">
-            <strong>Info utile:</strong> la prenotazione è valida dopo la conferma da parte della pizzeria. Per tavolate numerose o richieste particolari indicalo nelle note.
-          </div>
-
-          <div class="btn-group">
-            <button type="submit" class="action-btn btn-whatsapp">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.515 2.266 2.27 3.507 5.289 3.507 8.494-.002 6.66-5.338 11.997-11.947 11.997-2.006-.001-3.978-.501-5.736-1.455L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.884-6.97C16.59 1.967 14.111.943 11.486.943c-5.434 0-9.858 4.37-9.862 9.799-.001 1.8.49 3.558 1.42 5.12l-.995 3.637 3.734-.944c1.517.809 3.061 1.218 4.864 1.218zM17.471 14.39c-.318-.158-1.884-.915-2.175-1.018-.291-.104-.503-.158-.714.158-.211.318-.82.1025-1.006 1.238-.184.21-.369.237-.687.079-.318-.158-1.341-.486-2.553-1.554-.943-.829-1.58-1.854-1.765-2.17-.185-.318-.02-.489.139-.647.143-.142.318-.369.477-.553.158-.185.212-.316.318-.528.106-.211.053-.395-.027-.553-.079-.158-.714-1.688-.978-2.32-.258-.61-.52-.527-.714-.537-.184-.01-.397-.012-.61-.012s-.555.079-.846.395c-.291.318-1.11 1.053-1.11 2.569s1.11 2.977 1.268 3.188c.158.211 2.183 3.28 5.291 4.597.74.314 1.317.5 1.768.64.743.232 1.417.199 1.95.121.594-.087 1.884-.75 2.15-1.474.265-.724.265-1.343.185-1.475-.079-.133-.292-.211-.609-.372z"/></svg>
-              PRENOTA SU WHATSAPP
-            </button>
-            <a href="tel:0823301924" class="action-btn btn-call">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M21.384 17.791l-3.72-3.438c-.51-.471-1.332-.471-1.843 0l-1.346 1.244c-.16.148-.372.223-.584.223s-.424-.075-.584-.223c-1.353-1.25-2.613-2.6-3.8-4.004-.15-.178-.225-.411-.225-.644s.075-.466.225-.644l1.346-1.244c.51-.471.51-1.233 0-1.704L7.228 3.916c-.51-.471-1.332-.471-1.843 0L3.526 5.617c-1.652 1.527-2.073 3.935-1.05 5.922 1.365 2.652 3.298 5.176 5.616 7.321 2.457 2.27 5.148 4.093 8.016 5.419 1.888.872 4.1.373 5.495-.916l1.781-1.646c.51-.47.51-1.232 0-1.703l.004-.225z"/></svg>
-              CHIAMA DIRETTAMENTE
-            </a>
-          </div>
-          <p class="footer-note">Gratuito • Conferma immediata del tavolo</p>
-        </form>
+  <div class="container">
+    <header class="top-header">
+      <div class="logo-box">
+        <img src="logo-vera-bellezza.jpg" alt="La Vera Bellezza — Caserta" onerror="this.parentElement.style.display='none'" />
       </div>
+      <span class="badge-citta">Caserta • La Vera Bellezza</span>
+      <h1>Prenota un Tavolo</h1>
+      <p class="subtitle">Pranzo 12:00–14:00 • Cena 19:00–22:30</p>
+    </header>
+
+    <main class="card">
+      <h2 class="section-title">Richiesta di prenotazione via WhatsApp</h2>
+
+      <div class="notice">
+        La prenotazione <u>non è confermata</u> finché la pizzeria non ti risponde su WhatsApp. Invia la richiesta e attendi la conferma.
+      </div>
+
+      <div class="two-col">
+        <div class="field">
+          <label for="bookName">Nome e Cognome (obbligatorio)</label>
+          <input type="text" id="bookName" placeholder="Es. Marco Bianchi" />
+        </div>
+        <div class="field">
+          <label for="bookPhone">Telefono (obbligatorio)</label>
+          <input type="tel" id="bookPhone" placeholder="Es. 333 9876543" />
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="field">
+          <label for="bookDate">Data (obbligatoria)</label>
+          <input type="date" id="bookDate" />
+        </div>
+        <div class="field">
+          <label for="bookPeople">Numero Persone (obbligatorio)</label>
+          <select id="bookPeople"></select>
+        </div>
+      </div>
+
+      <div class="field" style="margin-bottom:0;">
+        <label>Fascia oraria (obbligatoria)</label>
+        <div class="slot-title">Pranzo (12:00 – 14:00)</div>
+        <div class="slot-grid" id="lunchSlots"></div>
+        <div class="slot-title">Cena (19:00 – 22:30)</div>
+        <div class="slot-grid" id="dinnerSlots"></div>
+      </div>
+
+      <div class="field" style="margin-top:14px;">
+        <label for="bookNotes">Note (seggiolone, interno/esterno, compleanno...)</label>
+        <input type="text" id="bookNotes" placeholder="Facoltativo" />
+      </div>
+
+      <button type="button" class="btn-primary" id="sendBookingBtn">Invia la richiesta su WhatsApp</button>
+      <div class="feedback-msg" id="feedbackBox"></div>
+    </main>
+
+    <div class="nav-links">
+      <a class="nav-pill" href="index.html">Vai a Ordini / Menu</a>
     </div>
   </div>
 
   <script>
     const WHATSAPP_NUMBER = "393389743948";
+    const MAX_PEOPLE = 12;
+    let selectedTime = "";
 
-    const dateInput = document.getElementById("data");
-    const today = new Date();
-    const yyyy = today.getFullYear();
-    const mm = String(today.getMonth() + 1).padStart(2, "0");
-    const dd = String(today.getDate()).padStart(2, "0");
-    dateInput.min = `${yyyy}-${mm}-${dd}`;
-    dateInput.value = `${yyyy}-${mm}-${dd}`;
+    function buildSlots(startH, startM, endH, endM) {
+      const slots = [];
+      for (let m = startH * 60 + startM; m <= endH * 60 + endM; m += 15) {
+        slots.push(String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"));
+      }
+      return slots;
+    }
 
-    const chips = document.querySelectorAll(".chip-btn");
-    const hiddenTipo = document.getElementById("tipoEsperienza");
-    chips.forEach(btn => {
-      btn.addEventListener("click", (e) => {
-        e.preventDefault();
-        chips.forEach(c => c.classList.remove("active"));
-        btn.classList.add("active");
-        hiddenTipo.value = btn.dataset.value;
+    const LUNCH_SLOTS = buildSlots(12, 0, 14, 0);
+    const DINNER_SLOTS = buildSlots(19, 0, 22, 30);
+
+    function todayISO() {
+      const d = new Date();
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function renderSlots() {
+      const isToday = document.getElementById("bookDate").value === todayISO();
+      const now = new Date();
+      const nowMin = now.getHours() * 60 + now.getMinutes();
+
+      [["lunchSlots", LUNCH_SLOTS], ["dinnerSlots", DINNER_SLOTS]].forEach(([id, list]) => {
+        document.getElementById(id).innerHTML = list.map(t => {
+          const [h, m] = t.split(":").map(Number);
+          const past = isToday && h * 60 + m <= nowMin;
+          if (past && t === selectedTime) selectedTime = "";
+          return `<button type="button" class="slot-btn ${t === selectedTime ? "active" : ""}" data-time="${t}" ${past ? "disabled" : ""}>${t}</button>`;
+        }).join("");
       });
-    });
 
-    function formatDateIT(isoDate) {
-      if (!isoDate) return "";
-      const [y, m, d] = isoDate.split("-");
+      document.querySelectorAll(".slot-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedTime = btn.dataset.time;
+          document.querySelectorAll(".slot-btn").forEach(b => b.classList.toggle("active", b === btn));
+        });
+      });
+    }
+
+    function showFeedback(html, type) {
+      const box = document.getElementById("feedbackBox");
+      box.className = "feedback-msg show " + type;
+      box.innerHTML = html;
+    }
+
+    function generateCode() {
+      return "PRN-" + Math.floor(1000 + Math.random() * 9000);
+    }
+
+    function formatDate(iso) {
+      const [y, m, d] = iso.split("-");
       return `${d}/${m}/${y}`;
     }
 
-    document.getElementById("bookingForm").addEventListener("submit", function(e) {
-      e.preventDefault();
+    function init() {
+      const dateInput = document.getElementById("bookDate");
+      dateInput.min = todayISO();
+      dateInput.value = todayISO();
+      dateInput.addEventListener("change", renderSlots);
 
-      const tipo = hiddenTipo.value;
-      const nome = document.getElementById("nome").value.trim();
-      const data = formatDateIT(document.getElementById("data").value);
-      const ora = document.getElementById("ora").value;
-      const persone = document.getElementById("persone").value;
-      const telefono = document.getElementById("telefono").value.trim();
-      const note = document.getElementById("note").value.trim();
-
-      let msg = `Buongiorno pizzeria *La Vera Bellezza*, vorrei prenotare un tavolo:\n\n`;
-      msg += `• *Tipo:* ${tipo}\n`;
-      msg += `• *Nome:* ${nome}\n`;
-      msg += `• *Data:* ${data}\n`;
-      msg += `• *Orario:* ${ora}\n`;
-      msg += `• *Persone:* ${persone}\n`;
-      msg += `• *Telefono:* ${telefono}\n`;
-      if (note) {
-        msg += `• *Note:* ${note}\n`;
+      const people = document.getElementById("bookPeople");
+      let opts = "";
+      for (let i = 1; i <= MAX_PEOPLE; i++) {
+        opts += `<option value="${i}" ${i === 2 ? "selected" : ""}>${i} ${i === 1 ? "persona" : "persone"}</option>`;
       }
-      msg += `\nResto in attesa di conferma, grazie!`;
+      people.innerHTML = opts;
 
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
-      window.open(url, "_blank");
+      renderSlots();
+    }
+
+    document.getElementById("sendBookingBtn").addEventListener("click", () => {
+      const nome = document.getElementById("bookName").value.trim();
+      const telefono = document.getElementById("bookPhone").value.trim();
+      const data = document.getElementById("bookDate").value;
+      const persone = document.getElementById("bookPeople").value;
+      const note = document.getElementById("bookNotes").value.trim();
+
+      if (!nome || !telefono || !data || !selectedTime) {
+        showFeedback("Compila Nome e Cognome, Telefono, Data e scegli una fascia oraria.", "err");
+        return;
+      }
+
+      const code = generateCode();
+      const lines = [
+        `*RICHIESTA PRENOTAZIONE TAVOLO — LA VERA BELLEZZA (${code})*`,
+        `• *Nome e Cognome:* ${nome}`,
+        `• *Telefono:* ${telefono}`,
+        `• *Data:* ${formatDate(data)}`,
+        `• *Orario:* ${selectedTime}`,
+        `• *Persone:* ${persone}`
+      ];
+      if (note) lines.push(`• *Note:* ${note}`);
+      lines.push("", "Attendo la vostra conferma su WhatsApp. Grazie!");
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+
+      showFeedback(`
+        <span class="status-pill">⏳ In attesa di conferma</span><br>
+        Codice: <span class="code-pill">${code}</span><br>
+        ${persone} ${persone === "1" ? "persona" : "persone"} • <strong>${formatDate(data)}</strong> alle <strong>${esc(selectedTime)}</strong><br>
+        Invia il messaggio su WhatsApp e <strong>attendi la conferma della pizzeria</strong>: fino a quel momento il tavolo non è prenotato.<br>
+        <a class="btn-wa" href="${url}" target="_blank" rel="noopener noreferrer">Riapri WhatsApp</a>
+      `, "ok");
     });
+
+    init();
   </script>
 </body>
 </html>
